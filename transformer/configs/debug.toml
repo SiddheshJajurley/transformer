@@ -1,0 +1,34 @@
+# Tiny CPU smoke run on the six toy examples. Proves the pipeline runs end to end; the result
+# is meaningless as a model. Train and validate on the same toy file ONLY because this is a
+# smoke test; the trainer's leakage check is why val points at a separate copy.
+#
+#   uv run python scripts/train_tokenizer.py --train tests/fixtures/toy_rewrites.jsonl --vocab-size 400 --out artifacts/toy_tokenizer
+#   uv run python scripts/train.py --config configs/debug.toml
+
+[data]
+train_path = "tests/fixtures/toy_rewrites.jsonl"
+val_path = "tests/fixtures/toy_rewrites_val.jsonl"
+tokenizer_dir = "artifacts/toy_tokenizer"
+max_source_length = 64
+max_target_length = 64
+
+[model]
+d_model = 64
+num_heads = 2
+num_encoder_layers = 2
+num_decoder_layers = 2
+dim_feedforward = 128
+dropout = 0.0
+max_positions = 64
+
+[training]
+output_dir = "runs/debug"
+batch_size = 6
+max_steps = 300
+learning_rate = 3e-3
+warmup_steps = 20
+label_smoothing = 0.0
+device = "cpu"
+log_every = 50
+eval_every = 100
+num_eval_samples = 4

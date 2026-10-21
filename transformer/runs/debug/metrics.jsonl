@@ -1,0 +1,9 @@
+{"step": 50, "split": "train", "loss": 0.0948234349489212, "lr": 0.0029242424959162964, "grad_norm": 0.11716663837432861, "target_tokens_per_sec": 3342.68790732857}
+{"step": 100, "split": "train", "loss": 0.010806559585034847, "lr": 0.0024917112325092907, "grad_norm": 0.014609317295253277, "target_tokens_per_sec": 2978.2438385970177}
+{"step": 100, "split": "val", "loss": 6.506280899047852, "exact_match": 0.0, "num_samples": 2}
+{"step": 150, "split": "train", "loss": 0.006842867471277714, "lr": 0.0018011520427394657, "grad_norm": 0.009517358615994453, "target_tokens_per_sec": 3463.381319565515}
+{"step": 200, "split": "train", "loss": 0.005402555223554373, "lr": 0.0010642569521912967, "grad_norm": 0.00764562888070941, "target_tokens_per_sec": 3237.5297059365325}
+{"step": 200, "split": "val", "loss": 6.725983142852783, "exact_match": 0.0, "num_samples": 2}
+{"step": 250, "split": "train", "loss": 0.004795805551111698, "lr": 0.0005069223310418165, "grad_norm": 0.006845858879387379, "target_tokens_per_sec": 1995.533471996967}
+{"step": 300, "split": "train", "loss": 0.004523844458162785, "lr": 0.00030000000000000003, "grad_norm": 0.006484770216047764, "target_tokens_per_sec": 1829.9616628588644}
+{"step": 300, "split": "val", "loss": 6.781974792480469, "exact_match": 0.0, "num_samples": 2}

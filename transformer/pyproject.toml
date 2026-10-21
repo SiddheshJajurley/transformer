@@ -1,0 +1,65 @@
+[project]
+name = "minirewrite"
+version = "0.1.0"
+description = "A small encoder-decoder Transformer, built from scratch in PyTorch, that rewrites text by task, tone, and style."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.4",
+    "tokenizers>=0.23.3",
+]
+
+[project.optional-dependencies]
+# PyTorch is installed through exactly one of these extras:
+#   uv sync --extra cpu    development machine (no NVIDIA GPU)
+#   uv sync --extra cuda   training laptop (RTX 4060)
+cpu = ["torch>=2.14.1"]
+cuda = ["torch>=2.14.1"]
+
+[dependency-groups]
+# Installed by default with every `uv sync`; not part of the package itself.
+dev = [
+    "pytest>=9.1",
+    "ruff>=0.16",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv]
+# The two extras take torch from different indexes, so they can never be installed together.
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+# Resolve only for the platforms we use. PyTorch publishes no CUDA wheels for macOS.
+environments = ["sys_platform == 'win32'", "sys_platform == 'linux'"]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu126", extra = "cuda" },
+]
+
+# `explicit = true` means these indexes are used only for packages routed to them above;
+# everything else still comes from PyPI.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes (unused names, undefined variables), I: import sorting,
+# B: bugbear (likely bugs such as mutable default arguments), UP: modern Python syntax.
+select = ["E", "W", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --import-mode=importlib"

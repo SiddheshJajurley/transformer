@@ -1,0 +1,6 @@
+{"id": "toy_001", "source": "send me report asap", "task": "rewrite", "tone": "professional", "style": "polite", "target": "Could you please send me the report as soon as possible?"}
+{"id": "toy_002", "source": "cant come to meeting tmrw", "task": "rewrite", "tone": "professional", "style": "polite", "target": "Unfortunately, I will not be able to attend tomorrow's meeting."}
+{"id": "toy_003", "source": "I would be extremely grateful if you could possibly find the time to review my document.", "task": "shorten", "tone": "neutral", "style": "concise", "target": "Please review my document."}
+{"id": "toy_004", "source": "the deployment failed because the config was wrong", "task": "rewrite", "tone": "friendly", "style": "plain", "target": "Heads up: the deployment failed because of a config mistake."}
+{"id": "toy_005", "source": "Utilize the aforementioned methodology to facilitate improvements.", "task": "simplify", "tone": "neutral", "style": "plain", "target": "Use this method to make things better."}
+{"id": "toy_006", "source": "pls fix bug now", "task": "rewrite", "tone": "casual", "style": "direct", "target": "Hey, can you fix the bug now?"}
