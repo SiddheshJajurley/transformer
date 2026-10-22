@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+
+# Environment files
+.env*
+
+# Data, outputs, scratch, checkpoints, runs
+/data/
+/outputs/
+/scratch/
+/repo_temp/
+/artifacts/tokenizer/
+/runs/rtx4060/
+/checkpoints/
+
+# Weight files
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
