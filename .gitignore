@@ -12,6 +12,8 @@
 /artifacts/tokenizer/
 /runs/
 /checkpoints/
+/minirewrite_model/
+*.zip
 
 # Weight files
 *.pt
