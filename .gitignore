@@ -10,7 +10,7 @@
 /scratch/
 /repo_temp/
 /artifacts/tokenizer/
-/runs/rtx4060/
+/runs/
 /checkpoints/
 
 # Weight files
