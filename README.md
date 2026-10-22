@@ -1,8 +1,13 @@
-# MiniRewrite
+# ✍️ MiniRewrite
 
-A small encoder-decoder Transformer, implemented from scratch in PyTorch, that rewrites text
-according to task, tone, and style instructions. This is a learning project: each component is
-built, tested, and explained one stage at a time.
+A custom 7.6M-parameter encoder-decoder Transformer, implemented from scratch in PyTorch, that rewrites text according to task, tone, and style instructions.
+
+[![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces%20Demo-blue)](https://huggingface.co/spaces/siddheshrj/minirewrite-demo)
+[![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model%20Weights-yellow)](https://huggingface.co/siddheshrj/minirewrite)
+
+👉 **Try the Live Interactive Demo:** [https://huggingface.co/spaces/siddheshrj/minirewrite-demo](https://huggingface.co/spaces/siddheshrj/minirewrite-demo)  
+👉 **Model Weights on Hugging Face:** [https://huggingface.co/siddheshrj/minirewrite](https://huggingface.co/siddheshrj/minirewrite)
+
 
 **Status:** see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
