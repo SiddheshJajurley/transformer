@@ -16,7 +16,16 @@ import re
 import unicodedata
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, fields, replace
-from enum import StrEnum
+try:
+    from enum import StrEnum
+except ImportError:
+    from enum import Enum
+
+    class StrEnum(str, Enum):
+        """Python 3.10 compatibility fallback for StrEnum."""
+        def __str__(self) -> str:
+            return str(self.value)
+
 
 # Provisional control vocabulary. The real label sets are chosen together with the dataset;
 # changing them after training means retraining the tokenizer and the model.

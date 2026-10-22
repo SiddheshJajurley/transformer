@@ -5,7 +5,14 @@ falling back to a default. Relative paths are resolved from the current director
 the project root when you use the commands in the README.
 """
 
-import tomllib
+try:
+    import tomllib
+except ImportError:
+    try:
+        import tomli as tomllib
+    except ImportError:
+        tomllib = None
+
 from dataclasses import dataclass, field, fields
 from pathlib import Path
 from typing import Any
@@ -70,6 +77,8 @@ class TrainConfig:
 
 
 def load_config(path: str | Path) -> TrainConfig:
+    if tomllib is None:
+        raise RuntimeError("tomllib is not available in Python < 3.11. Please install tomli: pip install tomli")
     with Path(path).open("rb") as file:
         raw = tomllib.load(file)
     _reject_unknown(raw, {"data", "model", "training"}, "top level")

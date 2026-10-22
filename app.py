@@ -1,5 +1,5 @@
 """Gradio web frontend for MiniRewrite.
-Can be run locally or deployed directly to Hugging Face Spaces.
+Self-contained application ready for Hugging Face Spaces.
 """
 
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 import gradio as gr
 import torch
 
-# Ensure src is on path
+# Ensure local src package is on path
 ROOT_DIR = Path(__file__).resolve().parent
 if str(ROOT_DIR / "src") not in sys.path:
     sys.path.insert(0, str(ROOT_DIR / "src"))
@@ -17,9 +17,12 @@ from minirewrite.pipeline import MiniRewrite
 
 # Global model instance
 print("Initializing MiniRewrite model...")
-MODEL_DIR = Path("runs/rtx4060") if (Path("runs/rtx4060") / "tokenizer.json").exists() else Path(".")
-pipeline = MiniRewrite.from_pretrained(MODEL_DIR, checkpoint_name="best.pt", device="auto")
-print(f"Model loaded on {pipeline.device}!")
+MODEL_DIR = ROOT_DIR if (ROOT_DIR / "best.pt").exists() else (ROOT_DIR / "runs" / "rtx4060")
+
+# CPU inference is extremely fast (~50ms) for this 7.6M model and requires zero GPU cold-start
+device = "cuda" if torch.cuda.is_available() else "cpu"
+pipeline = MiniRewrite.from_pretrained(MODEL_DIR, checkpoint_name="best.pt", device=device)
+print(f"Model loaded successfully on {pipeline.device}!")
 
 
 def process_rewrite(text: str, task: str, tone: str, style: str):
@@ -40,29 +43,6 @@ def process_rewrite(text: str, task: str, tone: str, style: str):
     latency_str = f"Generated in {elapsed_ms:.1f} ms on {pipeline.device}"
     return result, latency_str
 
-
-CUSTOM_CSS = """
-.gradio-container {
-    max-width: 900px !important;
-    margin: auto !important;
-}
-#title-banner {
-    text-align: center;
-    padding: 1rem 0;
-}
-#title-banner h1 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    margin-bottom: 0.2rem;
-    background: linear-gradient(90deg, #4F46E5, #9333EA);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-#title-banner p {
-    font-size: 1.05rem;
-    color: #6B7280;
-}
-"""
 
 theme = gr.themes.Soft(
     primary_hue="indigo",
@@ -106,7 +86,7 @@ with gr.Blocks(theme=theme, title="MiniRewrite - Transformer Text Rewriter") as 
                     value="polite",
                 )
 
-            submit_btn = gr.Button("⚡ Rewrite Sentence", variant="primary", size="lg")
+            submit_btn = gr.Button("Rewrite Sentence", variant="primary", size="lg")
 
         with gr.Column(scale=5):
             output_text = gr.Textbox(
@@ -115,7 +95,7 @@ with gr.Blocks(theme=theme, title="MiniRewrite - Transformer Text Rewriter") as 
                 max_lines=5,
                 interactive=False,
             )
-            latency_badge = gr.Markdown("⚡ Latency: ready")
+            latency_badge = gr.Markdown("Latency: ready")
 
     submit_btn.click(
         fn=process_rewrite,
@@ -123,7 +103,7 @@ with gr.Blocks(theme=theme, title="MiniRewrite - Transformer Text Rewriter") as 
         outputs=[output_text, latency_badge],
     )
 
-    gr.Markdown("### 💡 Click any example below to test instantly:")
+    gr.Markdown("### 💡 Click any preset example to test instantly:")
     gr.Examples(
         examples=[
             ["send me report asap", "rewrite", "professional", "polite"],
@@ -140,4 +120,9 @@ with gr.Blocks(theme=theme, title="MiniRewrite - Transformer Text Rewriter") as 
     )
 
 if __name__ == "__main__":
-    demo.launch(server_name="127.0.0.1", server_port=7860, share=False)
+    import inspect
+    sig = inspect.signature(demo.launch).parameters
+    launch_kwargs = {k: False for k in ("ssr", "ssr_mode") if k in sig}
+    demo.queue().launch(**launch_kwargs)
+
+
